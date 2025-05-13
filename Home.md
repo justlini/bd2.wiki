@@ -3,240 +3,207 @@
 <hr>
 <h2>📘 Hotel Reservation Management System – Project Wiki</h2>
 <h3>📝 Introduction</h3>
-<p>For our Database Systems II practical assignment, we developed a <strong>Hotel Reservation Management System</strong> using <strong>PostgreSQL</strong> and a <strong>REST API built with Flask</strong>. This project was designed to simulate a real-world software development scenario where we had to implement, test, and deploy a fully functional backend system for managing hotel reservations. We focused on both the technical aspects (like database logic and API design) and practical concerns (such as security, backups, and user permissions).</p>
+<p>For our Database Systems II final project, we developed a <strong>Hotel Reservation Management System</strong> using <strong>PostgreSQL</strong> and a <strong>Flask REST API</strong>. This system supports user registration, hotel room management, reservation creation, payment processing, and secure role-based access control.</p>
+<p>We focused on building a secure, scalable, and maintainable backend, integrating SQL logic through <strong>PL/pgSQL procedures, triggers, cursors, and views</strong>, ensuring that business logic runs inside the database.</p>
 <hr>
-<h3>🎯 What We Built</h3>
-<p>We designed and implemented a system that allows clients to <strong>register, log in, browse available rooms, make and cancel reservations, and process payments</strong>. Different user roles were implemented (Admin, Receptionist, Client), each with specific permissions. The API was developed in Flask and hosted on <strong>Vercel</strong>, while the PostgreSQL database was deployed on the <strong>aid.estgoh.ipc.pt</strong> server.</p>
-<p>Key aspects of our system:</p>
+<h3>🎯 What We Did</h3>
+<p>We built a backend system that allows:</p>
 <ul>
 <li>
-<p><strong>Secure authentication</strong> using JWT and bcrypt</p>
+<p>Clients to register, log in, view room availability, make and cancel reservations, and process payments.</p>
 </li>
 <li>
-<p><strong>Role-based permissions</strong> in PostgreSQL</p>
+<p>Receptionists to manage reservations and access client data.</p>
 </li>
 <li>
-<p><strong>Advanced database features</strong> like triggers, partitions, cursors, and stored procedures</p>
-</li>
-<li>
-<p><strong>Audit logging</strong> for key operations</p>
-</li>
-<li>
-<p><strong>Backup and recovery mechanisms</strong></p>
-</li>
-<li>
-<p><strong>Image upload</strong> support using BYTEA</p>
+<p>Admins to manage all system data including users, rooms, and payments.</p>
 </li>
 </ul>
+<p>We used <strong>PostgreSQL for the database</strong>, hosted on <code inline="">aid.estgoh.ipc.pt</code>, and <strong>deployed the API with Flask on Vercel</strong>. All API endpoints exchange data using JSON over HTTP and were tested using <strong>POSTMAN</strong>.</p>
 <hr>
-<h3>🧱 System Architecture</h3>
+<h3>🧱 Tech Stack</h3>
 <ul>
 <li>
-<p><strong>Backend</strong>: Python + Flask REST API</p>
+<p><strong>Backend</strong>: Flask (Python)</p>
 </li>
 <li>
-<p><strong>Database</strong>: PostgreSQL (PL/pgSQL)</p>
+<p><strong>Database</strong>: PostgreSQL + PL/pgSQL</p>
 </li>
 <li>
-<p><strong>Hosting</strong>: Vercel (API), aid.estgoh.ipc.pt (Database)</p>
+<p><strong>Auth</strong>: JWT (token-based) + bcrypt (secure password hashing)</p>
 </li>
 <li>
-<p><strong>Data format</strong>: JSON over HTTP</p>
+<p><strong>Image Handling</strong>: Stored as <code inline="">BYTEA</code> in PostgreSQL</p>
+</li>
+<li>
+<p><strong>Deployment</strong>: Vercel (API), aid.estgoh.ipc.pt (DB)</p>
 </li>
 <li>
 <p><strong>Testing</strong>: POSTMAN</p>
 </li>
 </ul>
-<p>We ensured that <strong>all logic</strong> related to reservations, pricing, and cancellations was implemented directly in <strong>SQL/PLpgSQL</strong> inside the database—not in the Flask backend, as required.</p>
 <hr>
-<h3>🔐 Security &amp; Authentication</h3>
-<p>We implemented secure login with hashed passwords (using <code inline="">bcrypt</code>) and token-based authentication (<code inline="">JWT</code>). Every protected API endpoint checks the JWT to validate user identity and roles. We also created <strong>PostgreSQL roles and GRANTs</strong> for:</p>
+<h3>🔐 Security &amp; Roles</h3>
+<p>We implemented a secure authentication and authorization system:</p>
 <ul>
 <li>
-<p><code inline="">admin_role</code>: Full access to the database</p>
+<p>Passwords are hashed using <strong>bcrypt</strong></p>
 </li>
 <li>
-<p><code inline="">rececionista_role</code>: Limited to managing reservations and payments</p>
+<p>Authentication via <strong>JWT</strong></p>
 </li>
 <li>
-<p><code inline="">cliente_role</code>: Only allowed to view and cancel their own reservations</p>
+<p>PostgreSQL <strong>roles and privileges</strong>:</p>
+<ul>
+<li>
+<p><code inline="">admin_role</code>: Full access</p>
+</li>
+<li>
+<p><code inline="">rececionista_role</code>: Reservation/payment management</p>
+</li>
+<li>
+<p><code inline="">cliente_role</code>: Personal reservations only</p>
 </li>
 </ul>
-<p>We used <strong>views</strong> to enforce access control for clients and prevent data leakage.</p>
-<hr>
-<h3>📦 Key Features We Implemented</h3>
-<h4>🔐 User Management</h4>
-<ul>
-<li>
-<p>Registration and login with encrypted passwords</p>
 </li>
 <li>
-<p>JWT-based authentication</p>
+<p><strong>Views</strong> restrict clients to only their own data</p>
 </li>
 <li>
-<p>Role and permission management with PostgreSQL GRANTs</p>
-</li>
-</ul>
-<h4>🏨 Room Management</h4>
-<ul>
-<li>
-<p>Create, update, and delete rooms</p>
-</li>
-<li>
-<p>Upload and store room images in PostgreSQL using <code inline="">BYTEA</code></p>
-</li>
-<li>
-<p>Retrieve images via API</p>
-</li>
-</ul>
-<h4>📅 Reservations</h4>
-<ul>
-<li>
-<p>Create reservations using PL/pgSQL procedures that check availability</p>
-</li>
-<li>
-<p>Cancel reservations with penalty logic</p>
-</li>
-<li>
-<p>View client-specific reservations (active &amp; historical)</p>
-</li>
-<li>
-<p>Partitioning the <code inline="">reservas</code> table by year to optimize performance</p>
-</li>
-</ul>
-<h4>💳 Payments</h4>
-<ul>
-<li>
-<p>Register and process payments</p>
-</li>
-<li>
-<p>Automatically update reservation status</p>
-</li>
-<li>
-<p>View payment history</p>
-</li>
-</ul>
-<h4>📈 Optimization</h4>
-<ul>
-<li>
-<p>Added indexes to speed up login (email), availability queries (dates), and status filters</p>
-</li>
-<li>
-<p>Used cursors to increase reservation prices based on dynamic conditions</p>
-</li>
-<li>
-<p>Used <code inline="">EXPLAIN</code> to demonstrate performance gains</p>
-</li>
-</ul>
-<h4>📜 Audit &amp; Backup</h4>
-<ul>
-<li>
-<p>Audit table to log critical actions (who, when, what)</p>
-</li>
-<li>
-<p>Triggers for create/update/delete events on reservations</p>
-</li>
-<li>
-<p>Full backup script for database restoration</p>
+<p>All protected routes require a valid <strong>JWT token</strong></p>
 </li>
 </ul>
 <hr>
-<html>
-<body>
-<!--StartFragment--><html><head></head><body>
-Endpoint | Method | Descrição
+<h3>📡 API Endpoints</h3>
+<p>Below is a complete list of all the endpoints we implemented:</p>
+
+Endpoint | Method | Description
 -- | -- | --
-/auth/register | POST | Regista um novo cliente no sistema com encriptação de senha (bcrypt).
-/auth/login | POST | Autentica um utilizador com email e senha. Retorna um token JWT.
-/registarEmpregado | POST | Regista um novo funcionário (admin ou rececionista), com atribuição de role.
-/inserir_quarto | POST | Adiciona um novo quarto ao sistema, com tipo e preço definidos.
-/quartos_disponiveis | GET | Retorna a lista de quartos disponíveis com base nas datas fornecidas.
-/upload-imagem | POST | Faz upload da imagem de um quarto, armazenando-a como BYTEA no PostgreSQL.
-/request-imagem | POST | Retorna a imagem de um quarto específico, em base64.
-/mudar_tipo_quarto | POST | Permite a um admin alterar o tipo de um quarto.
-/mudar_preco_quarto | POST | Permite a um admin alterar o preço de um quarto.
-/inserir_reserva | POST | Cria uma nova reserva verificando a disponibilidade. Usa procedure PL/pgSQL.
-/cancelar_reserva | POST | Cancela uma reserva ativa com aplicação de regras de penalização.
-/pagar_reserva | POST | Processa o pagamento de uma reserva, atualizando o estado.
-/ver_reservas_cliente | POST | Mostra todas as reservas do cliente autenticado.
-/ver_todas_reservas_admin | POST | Mostra todas as reservas do sistema (admin only).
-/ver_todos_os_pagamentos | POST | Mostra todos os pagamentos processados no sistema (admin only).
-/ver_pagamentos_cliente | POST | Mostra o histórico de pagamentos do cliente autenticado.
-/quarto_individual_livre | GET | Verifica se existe pelo menos um quarto individual livre para uma data.
+/auth/register | POST | Register a new client user with encrypted password.
+/auth/login | POST | Authenticate user with email/password. Returns JWT.
+/registarEmpregado | POST | Register a new admin or receptionist with proper role assignment.
+/inserir_quarto | POST | Add a new room to the system.
+/quartos_disponiveis | GET | Retrieve available rooms for a given date range.
+/upload-imagem | POST | Upload a room image to the database as BYTEA.
+/request-imagem | POST | Retrieve a room image in base64 format.
+/mudar_tipo_quarto | POST | Update the room type (admin only).
+/mudar_preco_quarto | POST | Update the room price (admin only).
+/inserir_reserva | POST | Create a new reservation using a PL/pgSQL procedure.
+/pagar_reserva | POST | Process a reservation payment and update its status.
+/cancelar_reserva | POST | Cancel an existing reservation, applying penalty rules if needed.
+/ver_reservas_cliente | POST | View all active and past reservations for the authenticated client.
+/ver_todas_reservas_admin | POST | View all reservations in the system (admin only).
+/ver_todos_os_pagamentos | POST | View all payments in the system (admin only).
+/ver_pagamentos_cliente | POST | View payment history of the logged-in client.
+/quarto_individual_livre | GET | Check if there is at least one individual room available.
 
-</body></html><!--EndFragment-->
-</body>
-</html>
 
-<p>All endpoints (except login/register) are protected by JWT.</p>
+<p><strong>Note:</strong> All endpoints except registration and login require <strong>JWT Authorization</strong> in the header.</p>
 <hr>
-<h3>🧪 What We Delivered</h3>
+<h3>⚙️ Backend Features</h3>
 <ul>
 <li>
-<p>Entity-Relationship (ER) Diagram</p>
+<p><strong>Secure login</strong> with <code inline="">bcrypt</code> + JWT</p>
 </li>
 <li>
-<p>Relational Model and Table Scripts</p>
+<p><strong>User role management</strong> with PostgreSQL roles and <code inline="">GRANT</code></p>
 </li>
 <li>
-<p>PL/pgSQL procedures, triggers, cursors, and views</p>
+<p><strong>Room image upload</strong> and retrieval using <code inline="">BYTEA</code></p>
 </li>
 <li>
-<p>Indexes and partitioning strategies</p>
+<p><strong>Partitioning</strong> of reservations by year for performance</p>
 </li>
 <li>
-<p>Full API with documentation</p>
+<p><strong>Audit logging</strong> using triggers and audit tables</p>
 </li>
 <li>
-<p>Backup of the PostgreSQL database</p>
+<p><strong>Indexing</strong> on key columns (email, reservation date, status)</p>
 </li>
 <li>
-<p>Installation and user manuals</p>
+<p><strong>Cursor logic</strong> to dynamically adjust prices</p>
 </li>
 </ul>
 <hr>
-<h3>⚙️ How to Run the Project</h3>
-<h4>Database Setup</h4>
+<h3>🧪 SQL Logic &amp; Optimization</h3>
+<ul>
+<li>
+<p><strong>Triggers</strong> to track reservation updates and cancellations</p>
+</li>
+<li>
+<p><strong>Stored procedures</strong> for reservation creation</p>
+</li>
+<li>
+<p><strong>Secure views</strong> to isolate client data</p>
+</li>
+<li>
+<p><strong>Cursors</strong> to increment prices dynamically</p>
+</li>
+<li>
+<p><strong>Partitioned tables</strong> to enhance query performance</p>
+</li>
+<li>
+<p><strong>Explain Plans (EXPLAIN)</strong> used to show optimization</p>
+</li>
+</ul>
+<hr>
+<h3>📥 Deliverables</h3>
+<ul>
+<li>
+<p>SQL Scripts: Tables, functions, triggers, views, procedures</p>
+</li>
+<li>
+<p>API source code (Flask)</p>
+</li>
+<li>
+<p>Database ER Diagram and relational model</p>
+</li>
+<li>
+<p>Backup file of the PostgreSQL DB</p>
+</li>
+<li>
+<p>API and user documentation</p>
+</li>
+<li>
+<p>Installation and usage manuals</p>
+</li>
+</ul>
+<hr>
+<h3>🚀 How to Run</h3>
+<p><strong>Database:</strong></p>
 <ol>
 <li>
 <p>Install PostgreSQL</p>
 </li>
 <li>
-<p>Run the provided SQL scripts to create tables, functions, and triggers</p>
+<p>Run provided SQL scripts to create schema and load functions</p>
 </li>
 <li>
-<p>Load sample users and assign roles</p>
+<p>Create roles and users with <code inline="">GRANT</code>s</p>
 </li>
 <li>
-<p>Grant privileges using GRANT</p>
+<p>Restore backup (optional)</p>
 </li>
 </ol>
-<h4>API Setup</h4>
+<p><strong>API:</strong></p>
 <ol>
 <li>
-<p>Clone this repo</p>
+<p>Clone repo</p>
 </li>
 <li>
-<p>Create a <code inline="">.env</code> file with DB credentials and JWT secret</p>
+<p>Add <code inline="">.env</code> with DB credentials and JWT secret</p>
 </li>
 <li>
-<p>Install dependencies:</p>
-<pre><code class="language-bash">pip install -r requirements.txt
-</code></pre>
+<p>Install dependencies: <code inline="">pip install -r requirements.txt</code></p>
 </li>
 <li>
-<p>Run the app locally:</p>
-<pre><code class="language-bash">flask run
-</code></pre>
-</li>
-<li>
-<p>Or deploy to <strong>Vercel</strong> for production</p>
+<p>Run locally with <code inline="">flask run</code> or deploy to Vercel</p>
 </li>
 </ol>
 <hr>
-<h3>👥 Team &amp; Contribution</h3>
-<p>We worked in a team of two. The tasks listed in the project guidelines (1–21) were divided evenly and documented in the annex of the report. We collaborated closely throughout the project using GitHub for version control.</p>
+<h3>👥 Team &amp; Work Division</h3>
+<p>This project was developed by a team of two students. All 21 official tasks were distributed equally and tracked in the report. Work included design, implementation, testing, and documentation. The final evaluation was done individually via oral defense.</p>
 <hr>
-<p>Let me know if you'd like this split into <code inline="">.md</code> files for GitHub Wiki pages or converted into a <code inline="">README.md</code> for the main repository!</p></body></html><!--EndFragment-->
+<p>Would you like this saved as <code inline="">.md</code> files for a GitHub Wiki or converted into a single <code inline="">README.md</code> for your repo root?</p></body></html><!--EndFragment-->
 </body>
 </html>
