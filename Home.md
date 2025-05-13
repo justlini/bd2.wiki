@@ -1,6 +1,5 @@
 <html>
 <body>
-<!--StartFragment--><html><head></head><body><p>Great! Here's a more personalized version of the <strong>GitHub Wiki</strong>, written as if you and your teammate are describing what <em>you actually built and implemented</em> in the project. This version reflects your direct contributions and practical actions, making it ideal for documentation or portfolio purposes.</p>
 <hr>
 <h2>📘 Hotel Reservation Management System – Project Wiki</h2>
 <h3>📝 Introduction</h3>
