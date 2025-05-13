@@ -141,19 +141,32 @@
 </li>
 </ul>
 <hr>
-<h3>📡 API Endpoints We Developed</h3>
-
-Endpoint | Method | Description
+<html>
+<body>
+<!--StartFragment--><html><head></head><body>
+Endpoint | Method | Descrição
 -- | -- | --
-/auth/register | POST | Register a new user
-/auth/login | POST | Authenticate and get JWT
-/reservas | POST | Create a reservation
-/reservas/{id} | GET | View reservation details
-/pagamentos | POST | Process payment
-/reservas/{id}/cancelar | PUT | Cancel a reservation
-/upload-imagem | POST | Upload room image
-/quartos/{id}/imagem | GET | Retrieve room image
+/auth/register | POST | Regista um novo cliente no sistema com encriptação de senha (bcrypt).
+/auth/login | POST | Autentica um utilizador com email e senha. Retorna um token JWT.
+/registarEmpregado | POST | Regista um novo funcionário (admin ou rececionista), com atribuição de role.
+/inserir_quarto | POST | Adiciona um novo quarto ao sistema, com tipo e preço definidos.
+/quartos_disponiveis | GET | Retorna a lista de quartos disponíveis com base nas datas fornecidas.
+/upload-imagem | POST | Faz upload da imagem de um quarto, armazenando-a como BYTEA no PostgreSQL.
+/request-imagem | POST | Retorna a imagem de um quarto específico, em base64.
+/mudar_tipo_quarto | POST | Permite a um admin alterar o tipo de um quarto.
+/mudar_preco_quarto | POST | Permite a um admin alterar o preço de um quarto.
+/inserir_reserva | POST | Cria uma nova reserva verificando a disponibilidade. Usa procedure PL/pgSQL.
+/cancelar_reserva | POST | Cancela uma reserva ativa com aplicação de regras de penalização.
+/pagar_reserva | POST | Processa o pagamento de uma reserva, atualizando o estado.
+/ver_reservas_cliente | POST | Mostra todas as reservas do cliente autenticado.
+/ver_todas_reservas_admin | POST | Mostra todas as reservas do sistema (admin only).
+/ver_todos_os_pagamentos | POST | Mostra todos os pagamentos processados no sistema (admin only).
+/ver_pagamentos_cliente | POST | Mostra o histórico de pagamentos do cliente autenticado.
+/quarto_individual_livre | GET | Verifica se existe pelo menos um quarto individual livre para uma data.
 
+</body></html><!--EndFragment-->
+</body>
+</html>
 
 <p>All endpoints (except login/register) are protected by JWT.</p>
 <hr>
